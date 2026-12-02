@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menengah Percabangan</title>
+</head>
+<body>
+<script>
+
+// NOMOR 1
+// Menentukan bilangan terbesar dari dua bilangan
+document.write("<h3>Nomor 1. Bilangan Terbesar dari Dua Bilangan</h3>");
+
+let x = parseFloat(prompt("NOMOR 1\nMasukkan bilangan x:"));
+let y = parseFloat(prompt("Masukkan bilangan y:"));
+
+if (x > y) {
+    document.write("Bilangan terbesar adalah " + x);
+} else if (y > x) {
+    document.write("Bilangan terbesar adalah " + y);
+} else {
+    document.write("Kedua bilangan sama besar");
+}
+
+
+// NOMOR 2
+// Menentukan jenis akar persamaan kuadrat
+document.write("<h3>Nomor 2. Jenis Akar Persamaan Kuadrat</h3>");
+
+let a = parseFloat(prompt("NOMOR 2\nMasukkan koefisien a:"));
+let b = parseFloat(prompt("Masukkan koefisien b:"));
+let c = parseFloat(prompt("Masukkan koefisien c:"));
+
+if (a == 0) {
+    document.write("<br>Bukan persamaan kuadrat karena a = 0");
+} else {
+    let D = (b * b) - (4 * a * c);
+
+    document.write("<br>Nilai Diskriminan (D) = " + D);
+
+    if (D > 0) {
+        document.write("<br>Akar persamaan REAL BERBEDA");
+    } else if (D == 0) {
+        document.write("<br>Akar persamaan REAL SAMA");
+    } else {
+        document.write("<br>Akar persamaan IMAGINER");
+    }
+}
+
+
+// NOMOR 3
+// Menentukan nilai indeks akhir mahasiswa
+document.write("<h3>Nomor 3. Nilai Indeks Akhir</h3>");
+
+let uts = parseFloat(prompt("NOMOR 3\nMasukkan nilai UTS:"));
+let uas = parseFloat(prompt("Masukkan nilai UAS:"));
+let tugas = parseFloat(prompt("Masukkan nilai Tugas:"));
+
+let NA = (uts * 35 / 100) + (uas * 45 / 100) + (tugas * 20 / 100);
+
+let indeks;
+
+if (NA >= 80 && NA <= 100) {
+    indeks = "A";
+} else if (NA >= 70 && NA < 80) {
+    indeks = "B";
+} else if (NA >= 50 && NA < 70) {
+    indeks = "C";
+} else if (NA >= 40 && NA < 50) {
+    indeks = "D";
+} else if (NA < 40) {
+    indeks = "E";
+} else {
+    indeks = "Nilai tidak valid";
+}
+
+document.write("<br>Nilai Akhir (NA) = " + NA.toFixed(2));
+document.write("<br>Indeks Nilai = " + indeks);
+
+
+// NOMOR 4
+// Menentukan bilangan terbesar dari tiga bilangan
+document.write("<h3>Nomor 4. Bilangan Terbesar dari Tiga Bilangan</h3>");
+
+let bil1 = parseFloat(prompt("NOMOR 4\nMasukkan bilangan x:"));
+let bil2 = parseFloat(prompt("Masukkan bilangan y:"));
+let bil3 = parseFloat(prompt("Masukkan bilangan z:"));
+
+if (bil1 > bil2 && bil1 > bil3) {
+    document.write("<br>Bilangan terbesar adalah " + bil1);
+} else if (bil2 > bil1 && bil2 > bil3) {
+    document.write("<br>Bilangan terbesar adalah " + bil2);
+} else if (bil3 > bil1 && bil3 > bil2) {
+    document.write("<br>Bilangan terbesar adalah " + bil3);
+} else {
+    document.write("<br>Ada bilangan yang memiliki nilai sama.");
+}
+
+
+// NOMOR 5
+// Menentukan letak kuadran titik koordinat
+document.write("<h3>Nomor 5. Menentukan Kuadran</h3>");
+
+let koordinatX = parseFloat(prompt("NOMOR 5\nMasukkan nilai x:"));
+let koordinatY = parseFloat(prompt("Masukkan nilai y:"));
+
+if (koordinatX > 0 && koordinatY > 0) {
+    document.write("<br>Titik berada di KUADRAN I");
+} else if (koordinatX < 0 && koordinatY > 0) {
+    document.write("<br>Titik berada di KUADRAN II");
+} else if (koordinatX < 0 && koordinatY < 0) {
+    document.write("<br>Titik berada di KUADRAN III");
+} else if (koordinatX > 0 && koordinatY < 0) {
+    document.write("<br>Titik berada di KUADRAN IV");
+} else {
+    document.write("<br>Titik berada pada sumbu koordinat, bukan di kuadran.");
+}
+
+
+// NOMOR 6
+// Menentukan hari keberapa dalam setahun
+document.write("<h3>Nomor 6. Hari Keberapa dalam Setahun</h3>");
+
+let tanggal = parseInt(prompt("NOMOR 6\nMasukkan tanggal:"));
+let bulan = parseInt(prompt("Masukkan bulan (1-12):"));
+
+let jumlahHari = [31, 28, 31, 30, 31, 30,
+                  31, 31, 30, 31, 30, 31];
+
+if (bulan < 1 || bulan > 12) {
+    document.write("<br>Bulan tidak valid!");
+} else if (tanggal < 1 || tanggal > jumlahHari[bulan - 1]) {
+    document.write("<br>Tanggal tidak valid!");
+} else {
+    let hariKe = tanggal;
+
+    for (let i = 0; i < bulan - 1; i++) {
+        hariKe = hariKe + jumlahHari[i];
+    }
+
+    document.write("<br>Tanggal = " + tanggal + "/" + bulan);
+    document.write("<br>Hari ke-" + hariKe + " dalam setahun");
+}
+
+</script>
+
+</body>
+</html>

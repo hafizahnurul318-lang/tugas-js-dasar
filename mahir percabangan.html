@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mahir Percabangan</title>
+</head>
+<body>
+<script>
+
+// NOMOR 1
+// Menentukan lama bekerja seseorang
+document.write("<h3>Nomor 1. Lama Bekerja</h3>");
+
+let jamMasuk = parseInt(prompt("NOMOR 1\nMasukkan jam masuk (1-12):"));
+let jamKeluar = parseInt(prompt("Masukkan jam keluar (1-12):"));
+
+if (jamMasuk < 1 || jamMasuk > 12 ||
+    jamKeluar < 1 || jamKeluar > 12) {
+
+    document.write("Jam tidak valid!");
+
+} else {
+
+    let lamaKerja = jamKeluar - jamMasuk;
+
+    if (lamaKerja < 0) {
+        lamaKerja = lamaKerja + 12;
+    }
+
+    document.write("Jam masuk: " + jamMasuk);
+    document.write("<br>Jam keluar: " + jamKeluar);
+    document.write("<br>Lama bekerja " + lamaKerja + " jam");
+}
+
+
+// NOMOR 2
+// Menghitung biaya parkir
+document.write("<h3>Nomor 2. Biaya Parkir</h3>");
+
+let masuk = parseInt(prompt("NOMOR 2\nMasukkan jam masuk (1-12):"));
+let keluar = parseInt(prompt("Masukkan jam keluar (1-12):"));
+
+if (masuk < 1 || masuk > 12 ||
+    keluar < 1 || keluar > 12) {
+
+    document.write("Jam tidak valid!");
+
+} else {
+
+    let lamaParkir = keluar - masuk;
+
+    if (lamaParkir < 0) {
+        lamaParkir = lamaParkir + 12;
+    }
+
+    let tarif = 1500 + ((lamaParkir - 1) * 1000);
+
+    if (lamaParkir == 0) {
+        lamaParkir = 12;
+        tarif = 1500 + ((lamaParkir - 1) * 1000);
+    }
+
+    document.write("Lama parkir " + lamaParkir + " jam");
+    document.write("<br>Tarif parkir Rp " + tarif.toLocaleString("id-ID"));
+}
+
+
+// NOMOR 3
+// Menghitung lama dalam jam dan menit
+document.write("<h3>Nomor 3. Menghitung Selisih Waktu</h3>");
+
+let jamMulai = parseInt(prompt("NOMOR 3\nMasukkan jam mulai:"));
+let menitMulai = parseInt(prompt("Masukkan menit mulai:"));
+
+let jamSelesai = parseInt(prompt("Masukkan jam selesai:"));
+let menitSelesai = parseInt(prompt("Masukkan menit selesai:"));
+
+if (
+    jamMulai < 1 || jamMulai > 12 ||
+    jamSelesai < 1 || jamSelesai > 12 ||
+    menitMulai < 0 || menitMulai > 59 ||
+    menitSelesai < 0 || menitSelesai > 59
+) {
+
+    document.write("Waktu tidak valid!");
+
+} else {
+
+    let waktuMulai = (jamMulai * 60) + menitMulai;
+    let waktuSelesai = (jamSelesai * 60) + menitSelesai;
+
+    let lamaMenit = waktuSelesai - waktuMulai;
+
+    if (lamaMenit < 0) {
+        lamaMenit = lamaMenit + (12 * 60);
+    }
+
+    let jam = Math.floor(lamaMenit / 60);
+    let menit = lamaMenit % 60;
+
+    document.write("Lama waktu = " + lamaMenit + " menit");
+    document.write("<br>Lama waktu = " + jam + " jam " + menit + " menit");
+}
+
+
+// NOMOR 4
+// Menaikkan jam sebesar 1 menit
+document.write("<h3>Nomor 4. Menaikkan Jam 1 Menit</h3>");
+
+let jam = parseInt(prompt("NOMOR 4\nMasukkan jam:"));
+let menit = parseInt(prompt("Masukkan menit:"));
+
+if (
+    jam < 0 || jam > 23 ||
+    menit < 0 || menit > 59
+) {
+
+    document.write("Waktu tidak valid!");
+
+} else {
+
+    menit = menit + 1;
+
+    if (menit == 60) {
+        menit = 0;
+        jam = jam + 1;
+    }
+
+    let hasilJam = jam;
+    let hasilMenit = menit;
+
+    if (hasilJam < 10) {
+        hasilJam = "0" + hasilJam;
+    }
+
+    if (hasilMenit < 10) {
+        hasilMenit = "0" + hasilMenit;
+    }
+
+    document.write("Hasil setelah dinaikkan 1 menit: ");
+    document.write(hasilJam + ":" + hasilMenit);
+}
+
+
+// NOMOR 5
+// Menghitung jumlah mobil yang disediakan
+document.write("<h3>Nomor 5. Menghitung Jumlah Mobil</h3>");
+
+let peserta = parseInt(prompt("NOMOR 5\nMasukkan jumlah peserta:"));
+
+if (peserta < 0 || isNaN(peserta)) {
+
+    document.write("Jumlah peserta tidak valid!");
+
+} else {
+
+    let jumlahMobil = Math.ceil(peserta / 7);
+
+    document.write("Jumlah peserta = " + peserta);
+    document.write("<br>Jumlah mobil yang disediakan = " + jumlahMobil);
+}
+
+
+// NOMOR 6
+// Menentukan nama hari yang akan datang
+document.write("<h3>Nomor 6. Menentukan Hari yang Akan Datang</h3>");
+
+let n = parseInt(prompt("NOMOR 6\nMasukkan jumlah hari yang akan datang:"));
+
+if (n < 0 || isNaN(n)) {
+
+    document.write("Jumlah hari tidak valid!");
+
+} else {
+
+    let hari = [
+        "SENIN",
+        "SELASA",
+        "RABU",
+        "KAMIS",
+        "JUMAT",
+        "SABTU",
+        "MINGGU"
+    ];
+
+    let hasilHari = n % 7;
+
+    document.write("Hari ke-" + n + " yang akan datang adalah ");
+    document.write(hari[hasilHari]);
+}
+
+
+// NOMOR 7
+// Mengubah bilangan menjadi kalimat
+document.write("<h3>Nomor 7. Bilangan Menjadi Kalimat</h3>");
+
+let angka = parseInt(prompt("NOMOR 7\nMasukkan bilangan 1-99:"));
+
+if (angka < 1 || angka > 99 || isNaN(angka)) {
+
+    document.write("Masukkan bilangan dari 1 sampai 99!");
+
+} else {
+
+    let satuan = [
+        "", "SATU", "DUA", "TIGA", "EMPAT",
+        "LIMA", "ENAM", "TUJUH", "DELAPAN",
+        "SEMBILAN", "SEPULUH", "SEBELAS"
+    ];
+
+    let kalimat;
+
+    if (angka <= 11) {
+
+        kalimat = satuan[angka];
+
+    } else if (angka < 20) {
+
+        kalimat = satuan[angka - 10] + " BELAS";
+
+    } else {
+
+        let puluhan = Math.floor(angka / 10);
+        let sisa = angka % 10;
+
+        kalimat = satuan[puluhan] + " PULUH";
+
+        if (sisa > 0) {
+            kalimat = kalimat + " " + satuan[sisa];
+        }
+    }
+
+    document.write("Bilangan yang diinput = " + angka);
+    document.write("<br>Kalimat = " + kalimat);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator Keliling Lingkaran</title>
+</head>
+<body>
+
+    <h1>Kalkulator Keliling Lingkaran</h1>
+
+    <p>Masukkan Jari-jari:</p>
+    <input type="number" id="jari">
+
+    <br><br>
+
+    <button onclick="hitungKeliling()">Hitung Keliling</button>
+
+    <h3 id="hasil">Hasil: </h3>
+
+    <script>
+
+        function kelilingLingkaran(jari) {
+            return 2 * 3.14 * jari;
+        }
+
+        function hitungKeliling() {
+            let jari = document.getElementById("jari").value;
+
+            if (jari === "" || Number(jari) <= 0) {
+                alert("Masukkan jari-jari yang benar!");
+                return;
+            }
+
+            let hasil = kelilingLingkaran(Number(jari));
+
+            document.getElementById("hasil").innerHTML =
+                "Keliling Lingkaran = " + hasil;
+        }
+
+    </script>
+
+</body>
+</html>

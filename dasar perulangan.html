@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dasar Perulangan</title>
+</head>
+<body>
+<script>
+
+// NOMOR 1
+// Menampilkan bilangan 1 sampai n
+document.write("<h3>Nomor 1. Bilangan 1 sampai n</h3>");
+
+let n = parseInt(prompt("NOMOR 1\nMasukkan nilai n:"));
+
+if (n >= 1) {
+    for (let i = 1; i <= n; i++) {
+        document.write(i + " ");
+    }
+} else {
+    document.write("Nilai n harus minimal 1!");
+}
+
+
+// NOMOR 2
+// Menampilkan bilangan dari batas awal
+// sampai batas akhir
+document.write("<h3>Nomor 2. Batas Awal sampai Batas Akhir</h3>");
+
+let batasAwal = parseInt(prompt("NOMOR 2\nMasukkan batas awal:"));
+let batasAkhir = parseInt(prompt("Masukkan batas akhir:"));
+
+if (batasAwal > 0 && batasAwal <= batasAkhir) {
+    let i = batasAwal;
+
+    while (i <= batasAkhir) {
+        document.write(i + " ");
+        i++;
+    }
+} else {
+    document.write("Batas bilangan tidak memenuhi syarat!");
+}
+
+
+// NOMOR 3
+// Menampilkan bilangan ganjil
+// dari batas awal sampai batas akhir
+document.write("<h3>Nomor 3. Bilangan Ganjil</h3>");
+
+let awal = parseInt(prompt("NOMOR 3\nMasukkan batas awal:"));
+let akhir = parseInt(prompt("Masukkan batas akhir:"));
+
+if (awal <= akhir) {
+    for (let i = awal; i <= akhir; i++) {
+        if (i % 2 != 0) {
+            document.write(i + " ");
+        }
+    }
+} else {
+    document.write("Batas awal tidak boleh lebih besar!");
+}
+
+
+// NOMOR 4
+// Menampilkan bilangan yang habis
+// dibagi 5
+document.write("<h3>Nomor 4. Bilangan Habis Dibagi 5</h3>");
+
+let awal5 = parseInt(prompt("NOMOR 4\nMasukkan batas awal:"));
+let akhir5 = parseInt(prompt("Masukkan batas akhir:"));
+
+if (awal5 <= akhir5) {
+    let i = awal5;
+
+    do {
+        if (i % 5 == 0) {
+            document.write(i + " ");
+        }
+        i++;
+    } while (i <= akhir5);
+} else {
+    document.write("Batas awal tidak boleh lebih besar!");
+}
+
+</script>
+
+</body>
+</html>

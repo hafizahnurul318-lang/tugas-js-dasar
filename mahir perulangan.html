@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mahir Perulangan</title>
+</head>
+<body>
+<script>
+
+// NOMOR 1
+// Menghitung nilai faktorial n!
+document.write("<h3>Nomor 1. Menghitung Faktorial</h3>");
+
+let n = parseInt(prompt("NOMOR 1\nMasukkan nilai n:"));
+
+if (n >= 0) {
+    let faktorial = 1;
+
+    for (let i = 1; i <= n; i++) {
+        faktorial *= i;
+    }
+
+    document.write(n + "! = " + faktorial);
+} else {
+    document.write("Nilai n harus lebih besar atau sama dengan 0!");
+}
+
+
+// NOMOR 2
+// Menghitung faktorial dengan tampilan
+// perkalian
+document.write("<h3>Nomor 2. Faktorial dengan Proses Perhitungan</h3>");
+
+let angka = parseInt(prompt("NOMOR 2\nMasukkan nilai n:"));
+
+if (angka >= 0) {
+    let hasil = 1;
+    let proses = "";
+
+    for (let i = angka; i >= 1; i--) {
+        hasil *= i;
+        proses += i;
+
+        if (i > 1) {
+            proses += " * ";
+        }
+    }
+
+    if (angka == 0) {
+        proses = "1";
+    }
+
+    document.write(angka + "! = " + proses + " = " + hasil);
+} else {
+    document.write("Nilai n harus lebih besar atau sama dengan 0!");
+}
+
+
+// NOMOR 3
+// Menampilkan deret Fibonacci
+document.write("<h3>Nomor 3. Deret Fibonacci</h3>");
+
+let banyak = parseInt(prompt("NOMOR 3\nMasukkan jumlah deret Fibonacci:"));
+
+if (banyak > 0) {
+    let a = 0;
+    let b = 1;
+    let deret = "";
+
+    for (let i = 1; i <= banyak; i++) {
+        deret += a + " ";
+
+        let berikutnya = a + b;
+        a = b;
+        b = berikutnya;
+    }
+
+    document.write("Deret Fibonacci: " + deret);
+} else {
+    document.write("Jumlah deret harus lebih dari 0!");
+}
+
+
+// NOMOR 4
+// Menghitung Pembagi Bersama Terbesar
+// dari dua bilangan
+document.write("<h3>Nomor 4. Pembagi Bersama Terbesar (FPB)</h3>");
+
+let bil1 = parseInt(prompt("NOMOR 4\nMasukkan bilangan a:"));
+let bil2 = parseInt(prompt("Masukkan bilangan b:"));
+
+if (bil1 > 0 && bil2 > 0) {
+
+    let a = bil1;
+    let b = bil2;
+
+    while (b != 0) {
+        let sisa = a % b;
+        a = b;
+        b = sisa;
+    }
+
+    document.write("Bilangan pertama = " + bil1);
+    document.write("<br>Bilangan kedua = " + bil2);
+    document.write("<br>FPB = " + a);
+
+} else {
+    document.write("Masukkan bilangan positif!");
+}
+
+
+// NOMOR 5
+// Pemilihan Ketua Kelas
+document.write("<h3>Nomor 5. Pemilihan Ketua Kelas</h3>");
+
+let suaraRamona = 0;
+let suaraMuhidin = 0;
+
+let pilihan;
+
+do {
+
+    pilihan = prompt(
+        "KANDIDAT KETUA KELAS\n" +
+        "[1] Ramona\n" +
+        "[2] Muhidin\n" +
+        "[3] Cetak Rekap (Khusus Panitia)\n\n" +
+        "Masukkan pilihan:"
+    );
+
+    if (pilihan == "1") {
+
+        suaraRamona++;
+        alert("Suara berhasil diberikan kepada Ramona!");
+
+    } else if (pilihan == "2") {
+
+        suaraMuhidin++;
+        alert("Suara berhasil diberikan kepada Muhidin!");
+
+    } else if (pilihan == "3") {
+
+        let username = prompt("Masukkan username panitia:");
+        let password = prompt("Masukkan password panitia:");
+
+        // Username dan password panitia
+        if (username == "admin" && password == "12345") {
+
+            alert(
+                "HASIL REKAPITULASI SUARA\n\n" +
+                "Ramona: " + suaraRamona + " suara\n" +
+                "Muhidin: " + suaraMuhidin + " suara\n\n" +
+                "Total suara: " + (suaraRamona + suaraMuhidin)
+            );
+
+        } else {
+
+            alert("Username atau password salah!");
+
+        }
+
+    } else if (pilihan != "0" && pilihan != null) {
+
+        alert("Pilihan tidak tersedia!");
+
+    }
+
+} while (pilihan != "0" && pilihan != null);
+
+
+// NOMOR 6
+// Mencetak pola bintang
+document.write("<h3>Nomor 6. Mencetak Pola Bintang</h3>");
+
+let jenis = prompt(
+    "PILIH POLA BINTANG\n" +
+    "1. Pola segitiga bintang\n" +
+    "2. Pola diagonal\n" +
+    "3. Pola belah ketupat\n" +
+    "4. Pola nol dan bintang\n\n" +
+    "Masukkan pilihan:"
+);
+
+let nPola = parseInt(prompt("Masukkan nilai n:"));
+let pola = "";
+
+if (nPola > 0) {
+
+    // POLA A
+    if (jenis == "1") {
+
+        for (let i = 1; i <= nPola; i++) {
+
+            for (let j = 1; j <= nPola; j++) {
+
+                if (j <= i) {
+                    pola += "* ";
+                } else {
+                    pola += "  ";
+                }
+
+            }
+
+            pola += "\n";
+        }
+
+    }
+
+    // POLA B
+    else if (jenis == "2") {
+
+        for (let i = 1; i <= nPola; i++) {
+
+            for (let j = 1; j <= nPola; j++) {
+
+                if (j < i) {
+                    pola += "0 ";
+                } else if (j == i) {
+                    pola += "* ";
+                }
+
+            }
+
+            pola += "\n";
+        }
+
+    }
+
+    // POLA C
+    else if (jenis == "3") {
+
+        if (nPola % 2 == 0) {
+
+            alert("Untuk pola ini, n harus ganjil!");
+
+        } else {
+
+            for (let i = 1; i <= nPola; i++) {
+
+                for (let j = 1; j <= nPola; j++) {
+
+                    if (j == i || j == nPola - i + 1) {
+                        pola += "* ";
+                    } else {
+                        pola += "0 ";
+                    }
+
+                }
+
+                pola += "\n";
+            }
+
+        }
+
+    }
+
+    // POLA D
+    else if (jenis == "4") {
+
+        if (nPola < 3) {
+
+            alert("Nilai n harus minimal 3!");
+
+        } else {
+
+            for (let i = 1; i <= nPola; i++) {
+
+                for (let j = 1; j <= nPola - i + 2; j++) {
+                    pola += "0";
+                }
+
+                for (let j = 1; j <= (2 * i - 1); j++) {
+                    pola += "*";
+                }
+
+                pola += "\n";
+            }
+
+        }
+
+    }
+
+    else {
+
+        alert("Pilihan pola tidak tersedia!");
+
+    }
+
+    if (pola != "") {
+        alert("HASIL POLA:\n" + pola);
+        document.write("<pre>" + pola + "</pre>");
+    }
+
+} else {
+
+    alert("Nilai n harus lebih dari 0!");
+
+}
+
+</script>
+
+</body>
+</html>

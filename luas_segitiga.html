@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator Luas Segitiga</title>
+</head>
+<body>
+
+    <h1>Kalkulator Luas Segitiga</h1>
+
+    <p>Masukkan Alas:</p>
+    <input type="number" id="alas">
+
+    <p>Masukkan Tinggi:</p>
+    <input type="number" id="tinggi">
+
+    <br><br>
+
+    <button onclick="hitungLuas()">Hitung Luas</button>
+
+    <h3 id="hasil">Hasil: </h3>
+
+    <script>
+
+        function luasSegitiga(alas, tinggi) {
+            return (alas * tinggi) / 2;
+        }
+
+        function hitungLuas() {
+            let alas = document.getElementById("alas").value;
+            let tinggi = document.getElementById("tinggi").value;
+
+            if (alas === "" || tinggi === "") {
+                alert("Masukkan alas dan tinggi terlebih dahulu!");
+                return;
+            }
+
+            let hasil = luasSegitiga(Number(alas), Number(tinggi));
+
+            document.getElementById("hasil").innerHTML =
+                "Luas Segitiga = " + hasil;
+        }
+
+    </script>
+
+</body>
+</html>

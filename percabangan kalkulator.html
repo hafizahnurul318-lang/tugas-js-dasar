@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator</title>
+</head>
+<body>
+
+    <h1>Aplikasi Kalkulator</h1>
+
+    <p>Angka Pertama:</p>
+    <input type="number" id="angka1">
+
+    <p>Angka Kedua:</p>
+    <input type="number" id="angka2">
+
+    <br><br>
+
+    <button onclick="hitung('+')">Tambah (+)</button>
+    <button onclick="hitung('-')">Kurang (-)</button>
+    <button onclick="hitung('*')">Kali (*)</button>
+    <button onclick="hitung('/')">Bagi (/)</button>
+
+    <h3 id="hasil">Hasil: </h3>
+
+    <script>
+
+        function tambah(a, b) {
+            return a + b;
+        }
+
+        function kurang(a, b) {
+            return a - b;
+        }
+
+        function kali(a, b) {
+            return a * b;
+        }
+
+        function bagi(a, b) {
+            if (b === 0) {
+                return "Tidak bisa dibagi nol!";
+            }
+            return a / b;
+        }
+
+        function hitung(operator) {
+
+            let angka1 = document.getElementById("angka1").value;
+            let angka2 = document.getElementById("angka2").value;
+
+            if (angka1 === "" || angka2 === "") {
+                alert("Masukkan kedua angka terlebih dahulu!");
+                return;
+            }
+
+            let a = Number(angka1);
+            let b = Number(angka2);
+            let hasil;
+
+            if (operator === "+") {
+                hasil = tambah(a, b);
+            } else if (operator === "-") {
+                hasil = kurang(a, b);
+            } else if (operator === "*") {
+                hasil = kali(a, b);
+            } else if (operator === "/") {
+                hasil = bagi(a, b);
+            }
+
+            document.getElementById("hasil").innerHTML =
+                "Hasil: " + hasil;
+        }
+
+    </script>
+
+</body>
+</html>

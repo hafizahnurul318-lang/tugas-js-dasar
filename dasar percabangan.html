@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dasar Percabangan</title>
+</head>
+<body>
+<script>
+
+// NOMOR 1
+// Menentukan bilangan ganjil atau bukan
+document.write("<h3>Nomor 1. Bilangan Ganjil</h3>");
+
+let x = parseInt(prompt("NOMOR 1\nMasukkan bilangan:"));
+
+if (x % 2 != 0) {
+    document.write(x + " adalah bilangan ganjil<br>");
+} else {
+    document.write(x + " bukan bilangan ganjil<br>");
+}
+
+
+// NOMOR 2
+// Menentukan bilangan positif atau bukan
+document.write("<h3>Nomor 2. Bilangan Positif</h3>");
+
+let bilangan = parseInt(prompt("NOMOR 2\nMasukkan bilangan:"));
+
+if (bilangan > 0) {
+    document.write(bilangan + " adalah bilangan positif<br>");
+} else {
+    document.write(bilangan + " bukan bilangan positif<br>");
+}
+
+
+// NOMOR 3
+// Membandingkan dua buah bilangan
+document.write("<h3>Nomor 3. Perbandingan Bilangan</h3>");
+
+let a = parseInt(prompt("NOMOR 3\nMasukkan bilangan x:"));
+let b = parseInt(prompt("Masukkan bilangan y:"));
+
+if (a > b) {
+    document.write(a + " lebih besar dari " + b);
+} else if (a < b) {
+    document.write(a + " lebih kecil dari " + b);
+} else {
+    document.write(a + " sama dengan " + b);
+}
+
+
+// NOMOR 4
+// Menentukan kelipatan bilangan
+document.write("<h3>Nomor 4. Kelipatan Bilangan</h3>");
+
+let bilA = parseInt(prompt("NOMOR 4\nMasukkan bilangan a:"));
+let bilB = parseInt(prompt("Masukkan bilangan b:"));
+
+if (bilA >= bilB && bilA > 0 && bilB > 0) {
+    if (bilA % bilB == 0) {
+        document.write(bilA + " merupakan kelipatan dari " + bilB);
+    } else {
+        document.write(bilA + " bukan kelipatan dari " + bilB);
+    }
+} else {
+    document.write("Bilangan tidak memenuhi syarat!");
+}
+
+
+// NOMOR 5
+// Menentukan nama hari
+document.write("<h3>Nomor 5. Menentukan Nama Hari</h3>");
+
+let no_hari = parseInt(prompt("NOMOR 5\nMasukkan nomor hari (1-7):"));
+
+if (no_hari == 1) {
+    document.write("MINGGU");
+} else if (no_hari == 2) {
+    document.write("SENIN");
+} else if (no_hari == 3) {
+    document.write("SELASA");
+} else if (no_hari == 4) {
+    document.write("RABU");
+} else if (no_hari == 5) {
+    document.write("KAMIS");
+} else if (no_hari == 6) {
+    document.write("JUMAT");
+} else if (no_hari == 7) {
+    document.write("SABTU");
+} else {
+    document.write("Nomor hari tidak tersedia!");
+}
+
+</script>
+
+</body>
+</html>

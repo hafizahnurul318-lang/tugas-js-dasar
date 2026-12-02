@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cek Bilangan Prima</title>
+</head>
+<body>
+
+    <h1>Aplikasi Cek Bilangan Prima</h1>
+
+    <p>Masukkan Bilangan:</p>
+    <input type="number" id="angka">
+
+    <br><br>
+
+    <button onclick="cekPrima()">Cek Bilangan</button>
+
+    <h3 id="hasil">Hasil: </h3>
+
+    <script>
+
+        function bilanganPrima(angka) {
+
+            if (angka <= 1 || !Number.isInteger(angka)) {
+                return false;
+            }
+
+            for (let i = 2; i <= Math.sqrt(angka); i++) {
+                if (angka % i === 0) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function cekPrima() {
+            let angka = document.getElementById("angka").value;
+
+            if (angka === "") {
+                alert("Masukkan bilangan terlebih dahulu!");
+                return;
+            }
+
+            let nilai = Number(angka);
+
+            if (bilanganPrima(nilai)) {
+                document.getElementById("hasil").innerHTML =
+                    nilai + " adalah bilangan prima";
+            } else {
+                document.getElementById("hasil").innerHTML =
+                    nilai + " bukan bilangan prima";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

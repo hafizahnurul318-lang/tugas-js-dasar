@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array</title>
+</head>
+<body>
+<script>
+
+// NOMOR 1
+// Menghitung Nilai Rata-rata
+document.write("<h3>Nomor 1. Menghitung Nilai Rata-rata</h3>");
+
+function hitungRataRata(array) {
+    let jumlah = 0;
+
+    for (let i = 0; i < array.length; i++) {
+        jumlah += array[i];
+    }
+
+    return jumlah / array.length;
+}
+
+let data1 = prompt(
+    "NOMOR 1\nMasukkan angka dipisahkan koma:\nContoh: 80,90,75,85"
+);
+
+let array1 = data1.split(",").map(Number);
+
+if (array1.length > 0 && array1.every(Number.isFinite)) {
+    let rataRata = hitungRataRata(array1);
+
+    document.write("Data: " + array1.join(", "));
+    document.write("<br>Nilai rata-rata = " + rataRata);
+} else {
+    document.write("Data tidak valid!");
+}
+
+
+// NOMOR 2
+// Mengurutkan Angka dari Kecil ke Besar
+document.write("<h3>Nomor 2. Mengurutkan Angka</h3>");
+
+function urutkanAngka(array) {
+    let arrayBaru = [...array];
+
+    arrayBaru.sort(function(a, b) {
+        return a - b;
+    });
+
+    return arrayBaru;
+}
+
+let data2 = prompt(
+    "NOMOR 2\nMasukkan angka dipisahkan koma:\nContoh: 8,3,5,1,9"
+);
+
+let array2 = data2.split(",").map(Number);
+
+if (array2.length > 0 && array2.every(Number.isFinite)) {
+    let hasilUrut = urutkanAngka(array2);
+
+    document.write("Angka sebelum diurutkan: " + array2.join(", "));
+    document.write("<br>Angka setelah diurutkan: " + hasilUrut.join(", "));
+} else {
+    document.write("Data tidak valid!");
+}
+
+
+// NOMOR 3
+// Mencari Angka Terbesar
+document.write("<h3>Nomor 3. Mencari Angka Terbesar</h3>");
+
+function cariTerbesar(array) {
+    let terbesar = array[0];
+
+    for (let i = 1; i < array.length; i++) {
+        if (array[i] > terbesar) {
+            terbesar = array[i];
+        }
+    }
+
+    return terbesar;
+}
+
+let data3 = prompt(
+    "NOMOR 3\nMasukkan angka dipisahkan koma:\nContoh: 10,25,15,40,30"
+);
+
+let array3 = data3.split(",").map(Number);
+
+if (array3.length > 0 && array3.every(Number.isFinite)) {
+    let terbesar = cariTerbesar(array3);
+
+    document.write("Data angka: " + array3.join(", "));
+    document.write("<br>Angka terbesar = " + terbesar);
+} else {
+    document.write("Data tidak valid!");
+}
+
+
+// NOMOR 4
+// Menampilkan Deret Fibonacci
+document.write("<h3>Nomor 4. Deret Fibonacci</h3>");
+
+function fibonacci(n) {
+    let arrayFibonacci = [];
+
+    for (let i = 0; i < n; i++) {
+
+        if (i == 0) {
+            arrayFibonacci.push(0);
+        } else if (i == 1) {
+            arrayFibonacci.push(1);
+        } else {
+            let berikutnya =
+                arrayFibonacci[i - 1] +
+                arrayFibonacci[i - 2];
+
+            arrayFibonacci.push(berikutnya);
+        }
+
+    }
+
+    return arrayFibonacci;
+}
+
+let n = parseInt(prompt(
+    "NOMOR 4\nMasukkan jumlah deret Fibonacci:"
+));
+
+if (n > 0 && Number.isInteger(n)) {
+    let hasilFibonacci = fibonacci(n);
+
+    document.write("Jumlah deret = " + n);
+    document.write("<br>Deret Fibonacci = " + hasilFibonacci.join(", "));
+} else {
+    document.write("Masukkan bilangan bulat lebih dari 0!");
+}
+
+</script>
+
+</body>
+</html>

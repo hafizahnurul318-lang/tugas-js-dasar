@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menengah Perulangan</title>
+</head>
+<body>
+<script>
+
+// NOMOR 1
+// Menampilkan banyaknya bilangan ganjil
+// dari batas awal sampai batas akhir
+document.write("<h3>Nomor 1. Banyak Bilangan Ganjil</h3>");
+
+let batasAwal = parseInt(prompt("NOMOR 1\nMasukkan batas awal:"));
+let batasAkhir = parseInt(prompt("Masukkan batas akhir:"));
+
+let jumlahGanjil = 0;
+
+for (let i = batasAwal; i <= batasAkhir; i++) {
+    if (i % 2 != 0) {
+        jumlahGanjil++;
+    }
+}
+
+document.write("Banyak bilangan ganjil = " + jumlahGanjil);
+
+
+// NOMOR 2
+// Menghitung jumlah deret bilangan ganjil
+document.write("<h3>Nomor 2. Jumlah Deret Bilangan Ganjil</h3>");
+
+let awal = parseInt(prompt("NOMOR 2\nMasukkan batas awal:"));
+let akhir = parseInt(prompt("Masukkan batas akhir:"));
+
+let total = 0;
+let deret = "";
+
+for (let i = awal; i <= akhir; i++) {
+    if (i % 2 != 0) {
+        total += i;
+        deret += i + " + ";
+    }
+}
+
+if (deret != "") {
+    deret = deret.substring(0, deret.length - 3);
+}
+
+document.write("Deret bilangan ganjil = " + deret);
+document.write("<br>Jumlah deret = " + total);
+
+
+// NOMOR 3
+// Menghitung rata-rata n buah bilangan
+document.write("<h3>Nomor 3. Menghitung Rata-rata</h3>");
+
+let n = parseInt(prompt("NOMOR 3\nMasukkan banyak bilangan:"));
+
+let jumlah = 0;
+
+if (n > 0) {
+    for (let i = 1; i <= n; i++) {
+        let angka = parseFloat(prompt("Masukkan bilangan ke-" + i));
+        jumlah += angka;
+    }
+
+    let rataRata = jumlah / n;
+
+    document.write("Jumlah bilangan = " + jumlah);
+    document.write("<br>Rata-rata = " + rataRata);
+} else {
+    document.write("Banyak bilangan harus lebih dari 0!");
+}
+
+
+// NOMOR 4
+// Membuat menu untuk menghitung luas bangun
+document.write("<h3>Nomor 4. Menu Menghitung Luas Bangun</h3>");
+
+let pilihan;
+
+do {
+    pilihan = prompt(
+        "MENU UTAMA\n" +
+        "[1] Luas Segitiga\n" +
+        "[2] Luas Persegi Panjang\n" +
+        "[3] Exit\n\n" +
+        "Masukkan pilihan:"
+    );
+
+    if (pilihan == "1") {
+
+        let alas = parseFloat(prompt("Masukkan alas segitiga:"));
+        let tinggi = parseFloat(prompt("Masukkan tinggi segitiga:"));
+
+        let luas = 0.5 * alas * tinggi;
+
+        alert("Luas Segitiga = " + luas);
+        document.write("Luas Segitiga = " + luas + "<br>");
+
+    } else if (pilihan == "2") {
+
+        let panjang = parseFloat(prompt("Masukkan panjang:"));
+        let lebar = parseFloat(prompt("Masukkan lebar:"));
+
+        let luas = panjang * lebar;
+
+        alert("Luas Persegi Panjang = " + luas);
+        document.write("Luas Persegi Panjang = " + luas + "<br>");
+
+    } else if (pilihan == "3") {
+
+        alert("Program selesai!");
+
+    } else if (pilihan != null) {
+
+        alert("Pilihan tidak tersedia!");
+
+    }
+
+} while (pilihan != "3" && pilihan != null);
+
+</script>
+
+</body>
+</html>
